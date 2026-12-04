@@ -78,6 +78,12 @@ public class Tuning : MonoBehaviour
             }
         }
 
+        if ( _car.Mode == Mode.Garage)
+        {
+            float height = tires < 2 ? 0 : 0.15f;
+            _car.transform.localPosition = Vector3.up * height;
+        }
+
         for (int i = 0; i < _tireArrays.Length; i++)
         {
             bool isActive = tires == i;
