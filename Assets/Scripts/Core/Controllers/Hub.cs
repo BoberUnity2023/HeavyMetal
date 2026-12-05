@@ -13,6 +13,7 @@ public class Hub : SceneController
     [SerializeField] private WindowSettings _windowSettings;
     [SerializeField] private ResultController _resultController;
     [SerializeField] private RaceStarter _raceStarter;
+    [SerializeField] private TimerManager _timerManager;
     [SerializeField] private AudioListenerMovier _audioListenerMovier;    
     //public GameController Game { get; set; }
 
@@ -41,6 +42,8 @@ public class Hub : SceneController
     public ResultController Result => _resultController;
 
     public RaceStarter RaceStarter => _raceStarter;
+
+    public TimerManager Timer => _timerManager;
 
     public AudioListenerMovier AudioListenerMovier => _audioListenerMovier;
 

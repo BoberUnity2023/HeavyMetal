@@ -63,7 +63,10 @@ public class RocketGun : MonoBehaviour
     private void OnDestroy()
     {
         if (_isInited)
+        { 
             _car.LapsCounter.OnLapStart -= LapsCounter_OnLapStart;
+            _car.Hub.Timer.Remove(Shoot);
+        }
     }
 
     private void LapsCounter_OnLapStart(int obj)
@@ -116,7 +119,8 @@ public class RocketGun : MonoBehaviour
 
     private void TryAIShoot()
     {
-        if (_armo > 0 && _car.IsAI)
+        if (_armo > 0 &&
+            _car.IsAI)
         {
             if (RayDistance < 45)
                 TryShoot();
@@ -128,9 +132,17 @@ public class RocketGun : MonoBehaviour
         if (_armo == 0)
             return;
 
-        if(_car.IsFinished || !_car.Hub.Level.IsPlaying)
+        if (_car.IsFinished || !_car.Hub.Level.IsPlaying)
             return;
 
+        if (_car.IsAI)
+            _car.Hub.Timer.Add(Shoot, _tryAIShootTime/2);
+        else
+            Shoot();
+    }
+
+    private void Shoot()
+    {
         int weaponCount = _weapons.Count;
         bool shooted = false;
         for (int i = 0; i < weaponCount; i++)
@@ -143,7 +155,6 @@ public class RocketGun : MonoBehaviour
             _armo--;
         }
     }
-
     
     private bool CanShooted(Car enemy)
     {

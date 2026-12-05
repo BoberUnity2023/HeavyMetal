@@ -125,6 +125,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarInput
   _hub: {fileID: 5701359670598920817}
+--- !u!1 &1868329793961730885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4022476285107671315}
+  - component: {fileID: 4218461249542562877}
+  m_Layer: 0
+  m_Name: TimerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4022476285107671315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868329793961730885}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2992990654716736742}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4218461249542562877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868329793961730885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec50d54077bcf2444847804ea10c7171, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
 --- !u!1 &3297109657556844776
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,8 +287,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControllerRace
   _hub: {fileID: 5701359670598920817}
   _cameraMove: {fileID: 0}
-  _enemies: []
-  _cars: []
 --- !u!1 &6580603044169896536
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +375,7 @@ Transform:
   - {fileID: 6121298530005642538}
   - {fileID: 8889125307479234937}
   - {fileID: 255143302503593073}
+  - {fileID: 4022476285107671315}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5701359670598920817
@@ -358,6 +401,6 @@ MonoBehaviour:
   _joistick: {fileID: 0}
   _windowSettings: {fileID: 0}
   _resultController: {fileID: 8023077266928492072}
-  _pathSelector: {fileID: 0}
   _raceStarter: {fileID: 8981033670872923446}
+  _timerManager: {fileID: 4218461249542562877}
   _audioListenerMovier: {fileID: 7893341731463463367}

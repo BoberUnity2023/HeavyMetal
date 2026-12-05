@@ -106,36 +106,27 @@ public class DamageCounter : MonoBehaviour
         float opacity = (float)_damage / 100;
         _car.DecalOpacityController.SetOpacity(opacity);
 
-        if (_damage < 35)
+        if (_damage < 45)
         {
             FirstCrash();
         }
 
-        if (_damage > 35 && _damage < 65)
+        if (_damage > 45 && _damage <= 95)
         {
             SecondCrash();
         }
 
-        if (_damage > 65 && _damage >= 95)         
+        if (_damage > 95 )         
         {
-            ThirdCrash();
-        }
-
-        if (_damage >= 95)
-        {
-            FourthCrash(fromPlayer);
-        }
+            ThirdCrash(fromPlayer);
+        }        
     }
 
     private void FirstCrash()
     {        
-        Emit(_smoke, true);
-        _car.Control.EngineMultiplerDamage = 0.9f; 
-    }
+        Emit(_smoke, true);        
 
-    private void SecondCrash() 
-    {
-        _car.Control.EngineMultiplerDamage = 0.8f;
+        _car.Control.EngineMultiplerDamage = 0.85f;
 
         for (int i = 0; i < _car.Wheels.Length; i++)
         {
@@ -144,13 +135,13 @@ public class DamageCounter : MonoBehaviour
         }
     }
 
-    private void ThirdCrash()
-    {        
+    private void SecondCrash() 
+    {
         Emit(_fire, true);
         _car.Control.EngineMultiplerDamage = 0.7f;
     }
 
-    private void FourthCrash(bool fromPlayer)
+    private void ThirdCrash(bool fromPlayer)
     {
         if (_car.IsAI)
             WheelDeattachAny();
@@ -162,9 +153,14 @@ public class DamageCounter : MonoBehaviour
         if (fromPlayer)
             _car.Hub.Game.Saves.Coins += _reward;
 
-        _deadCrashTimer = 3f; // ∆дем 3 секунды до полного отрыва колес
+        _deadCrashTimer = 2f; // ∆дем 2 секунды до полного отрыва колес
         _isWaitingDeadCrash = true;
         enabled = true;
+    }
+
+    private void FourthCrash(bool fromPlayer)
+    {
+        
     }
 
     private IEnumerator WaitDeadCrash(float time)

@@ -70,6 +70,9 @@ public class WindowSelectLevel : WindowBase
 
     public bool IsLevelLock(int level)
     {
+        if (Game.ConfigGame.IsOpenAllLevels)
+            return false;
+
         if (Game.Saves.GetPlayedLevels(level - 1))
             return false;
 

@@ -14,6 +14,7 @@ public class ConfigGame : ScriptableObject
     [SerializeField] private Platform _platform;
     [SerializeField] private GameLanguage _language;
     [SerializeField] private int _startCoins;
+    [SerializeField] private bool _isOpenAllLevels;
     [SerializeField] private ConfigCar[] _cars;
     [SerializeField] private Weapon[] _weaponPrefabs;
 
@@ -24,6 +25,8 @@ public class ConfigGame : ScriptableObject
     public GameLanguage Language => _language;
 
     public int StartCoins => _startCoins;
+
+    public bool IsOpenAllLevels => _isOpenAllLevels;
 
     public ConfigCar[] Cars => _cars;  
 
