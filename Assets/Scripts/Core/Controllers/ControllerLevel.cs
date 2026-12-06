@@ -3,16 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public class LevelKey
-{
-    [SerializeField] private string _key;
-    [SerializeField] private LevelObjects _levelObjects;
-
-    public string Key => _key;
-    public LevelObjects LevelObjects => _levelObjects;
-}
-
 public enum GameType
 {
     Podnos,
@@ -26,7 +16,7 @@ public class ControllerLevel : MonoBehaviour
     [SerializeField] private GameObject _screenFromShadowEffect;  
     [SerializeField] private ControllerRace _race;
     [SerializeField] private GameObject[] _tracks;
-    [SerializeField] private LevelKey[] _levelKeys;
+    [SerializeField] private LevelObjects[] _levelObjects;
     private LevelObjects _currentLevelObjects;
     private float _timeStart;
 
@@ -64,6 +54,7 @@ public class ControllerLevel : MonoBehaviour
         //SetAmbient();
         //_hub.Camera.SetTarget(_hero.CameraTarget);
         //_hub.CanvasLevel.SetButterflyCount(_hub.Game.Saves.Butterflies);
+        _levelObjects = FindObjectsByType<LevelObjects>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         StartLevel();        
     }
 
@@ -81,13 +72,12 @@ public class ControllerLevel : MonoBehaviour
             _hub.Analitycs.SendLevelStartFirst((int)_timeStart);
         }
 
-        SetLevelObjectsByKey();
         SetTrack();
+        SetLevelObjectsByKey();        
     }
 
     private void SetTrack()
     {
-        int level = _hub.Game.CurrentLevel;
         ConfigLevel configLevel = _hub.Level.Config;
         for (int i = 0; i < _tracks.Length; i++)
         {
@@ -183,13 +173,13 @@ public class ControllerLevel : MonoBehaviour
 
     private void SetLevelObjectsByKey()
     {
-        foreach (LevelKey levelKey in _levelKeys)
+        foreach (LevelObjects levelObjects in _levelObjects)
         {
-            bool isActive = levelKey.Key == Config.Key;
-            levelKey.LevelObjects.gameObject.SetActive(isActive);
+            bool isActive = levelObjects.Key == Config.Key;
+            levelObjects.gameObject.SetActive(isActive);
 
             if (isActive)
-                _currentLevelObjects = levelKey.LevelObjects;
+                _currentLevelObjects = levelObjects;
         }
     }
 }
