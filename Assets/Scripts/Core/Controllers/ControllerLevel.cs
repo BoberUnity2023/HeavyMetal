@@ -16,7 +16,7 @@ public class ControllerLevel : MonoBehaviour
     [SerializeField] private GameObject _screenFromShadowEffect;  
     [SerializeField] private ControllerRace _race;
     [SerializeField] private GameObject[] _tracks;
-    [SerializeField] private LevelObjects[] _levelObjects;
+    private LevelObjects[] _levelObjects;
     private LevelObjects _currentLevelObjects;
     private float _timeStart;
 
