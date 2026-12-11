@@ -8,7 +8,7 @@ public class Escalator : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Car")
+        if (other.gameObject.CompareTag("Car"))
         {
             Car car = other.GetComponentInParent<Car>();
             SpeedUpStart(car);
@@ -17,7 +17,7 @@ public class Escalator : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Car")
+        if (other.gameObject.CompareTag("Car"))
         {
             Car car = other.GetComponentInParent<Car>();
             SpeedUpStop(car);

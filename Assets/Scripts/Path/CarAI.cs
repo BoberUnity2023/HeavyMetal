@@ -43,6 +43,7 @@ public class CarAI : MonoBehaviour, ICarInputable
         {            
             FixedUpdate_CalculateSteer();
             FixedUpdate_TryReverse();
+            FixedUpdate_CheckForward();
         }
     }   
 
@@ -91,7 +92,20 @@ public class CarAI : MonoBehaviour, ICarInputable
             // Если машина поехала сама, плавно сбрасываем панику
             if (_currentCollapsTime > 0) _currentCollapsTime -= Time.fixedDeltaTime;
         }
-    }    
+    }
+
+    private void FixedUpdate_CheckForward()
+    {
+        if (_car.Speed < -5 && !_isReversing && !_car.IsVisible)
+        {
+            float angle = Vector3.Angle(transform.forward, _car.LapsCounter.RelativePointPosition);
+            if (angle > 90)
+            {
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y + 180, transform.eulerAngles.z);
+                //Debug.LogWarning("Car " + gameObject.name + "Is Auto Rotate to 180 Deg");
+            }
+        }
+    }
 
     public float Steer
     {

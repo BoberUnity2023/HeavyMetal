@@ -54,7 +54,7 @@ public class Tumbleweed : MonoBehaviour
         if (_hub.Level.IsLost || !_isMovingToPath)
             return;
 
-        if (other.gameObject.tag == "Car")
+        if (other.gameObject.CompareTag("Car"))
         {
             Car car = other.GetComponentInParent<Car>();
             if (car == null || !car.IsVisible)

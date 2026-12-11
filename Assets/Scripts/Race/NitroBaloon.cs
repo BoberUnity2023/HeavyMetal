@@ -6,7 +6,7 @@ public class NitroBaloon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Car")
+        if (other.gameObject.CompareTag("Car"))
         {
             Car car = other.GetComponentInParent<Car>();            
             gameObject.SetActive(false);
