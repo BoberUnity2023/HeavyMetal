@@ -2356,6 +2356,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2589770268695638894, guid: 82bcf646e2582474ebf22ac8a88257c7, type: 3}
   m_PrefabInstance: {fileID: 68851231}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &71747519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 71747520}
+  m_Layer: 5
+  m_Name: TopLeft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &71747520
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71747519}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2268275825824291945}
+  m_Father: {fileID: 5466480442791932164}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &72383058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82904,7 +82940,7 @@ GameObject:
   - component: {fileID: 1575479016159694954}
   - component: {fileID: 7470483406625936890}
   m_Layer: 5
-  m_Name: CanvasMap
+  m_Name: CanvasMap1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83258,7 +83294,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4680949223410113492}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.85, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
@@ -83276,11 +83312,11 @@ RectTransform:
   - {fileID: 8200842754839059147}
   - {fileID: 312042097944932900}
   - {fileID: 4551092724336823316}
-  m_Father: {fileID: 5466480442791932164}
+  m_Father: {fileID: 71747520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 110, y: -146}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 110, y: -145.99995}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2394364462579504990
@@ -84374,7 +84410,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2268275825824291945}
+  - {fileID: 71747520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -85839,7 +85875,7 @@ PrefabInstance:
     - target: {fileID: 6204872754029138250, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: _sceneController
       value: 
-      objectReference: {fileID: 6901248928689405956}
+      objectReference: {fileID: 0}
     - target: {fileID: 6382084865511431953, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: _hub
       value: 
@@ -85854,7 +85890,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: b19ed76b56b72ec4f96463c282fb1722, type: 3}
     - target: {fileID: 6578690841220330140, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: m_Name
-      value: CanvasLevelScene
+      value: CanvasLevelPlayer1
       objectReference: {fileID: 0}
     - target: {fileID: 6861650887781503525, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: mLocalizeTarget
@@ -85916,17 +85952,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
---- !u!114 &6901248928689405956 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4553776140506804653, guid: 061484eed728d5342b139956db07c1f5, type: 3}
-  m_PrefabInstance: {fileID: 6901248928689405954}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0c3901573e444c4589d9cd33b812db3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
 --- !u!224 &6921253002980819220
 RectTransform:
   m_ObjectHideFlags: 0
