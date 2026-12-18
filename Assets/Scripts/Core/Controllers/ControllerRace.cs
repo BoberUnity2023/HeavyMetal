@@ -7,11 +7,16 @@ public class ControllerRace : MonoBehaviour
     [SerializeField] private Hub _hub;    
     //[SerializeField] private Transform[] _carPositions;
     [SerializeField] private CameraMove _cameraMove;
+    [SerializeField] private CameraMove _cameraMove2;
     private List<Car> _enemies = new List<Car>();
     private List<Car> _cars = new List<Car>();
 
     private Car _car;
+
+    private Car _car2;
+
     public Car Car => _car;
+    public Car Car2 => _car2;
 
     public bool IsStarted { get; private set; }
     public bool IsFinished => _hub.Level.Race.Car.IsFinished;
@@ -57,6 +62,8 @@ public class ControllerRace : MonoBehaviour
         _hub.Level.Init();
         InitWays();
         CreateCars();
+
+        _cameraMove2.gameObject.SetActive(_hub.Game.Players == Players.Two);
     }
 
     public void LapCompleted(int lap)
@@ -68,16 +75,37 @@ public class ControllerRace : MonoBehaviour
 
     private void CreateCars()
     {
-        for (int i = 0; i < _hub.Level.CurrentLevelObjects.CarPositions.Count; i++)
+        int count = _hub.Level.CurrentLevelObjects.CarPositions.Count;
+        
+        if (_hub.Game.Players == Players.One)
         {
-            if (i < _hub.Level.CurrentLevelObjects.CarPositions.Count - 1)
-                InitEnemy(i);
-            else
-                InitPlayer();
+            for (int i = 0; i < count; i++)
+            {
+                if (i < count - 1)
+                    InitEnemy(i);
+                else
+                    InitPlayer1();
+            }
+        }
+
+        if (_hub.Game.Players == Players.Two)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (i < count - 2)
+                    InitEnemy(i);
+                else
+                { 
+                    if (i == count - 2)
+                        InitPlayer2();
+                    if (i == count - 1)
+                        InitPlayer1();
+                }
+            }
         }
     }
 
-    private void InitPlayer()
+    private void InitPlayer1()
     {
         int id = _hub.Level.CurrentLevelObjects.CarPositions.Count - 1;
         Transform carPosition = _hub.Level.CurrentLevelObjects.CarPositions.Position(id);        
@@ -86,6 +114,20 @@ public class ControllerRace : MonoBehaviour
         _car = car;        
         car.Init(_hub, InputType.Player, 0, Mode.Track);
         _cameraMove.SetTarget(car.transform);
+        _cars.Add(car);
+    }
+
+    private void InitPlayer2()
+    {        
+        int id = _hub.Level.CurrentLevelObjects.CarPositions.Count - 2;
+        Transform carPosition = _hub.Level.CurrentLevelObjects.CarPositions.Position(id);
+        Car carPrefab = _hub.Game.ConfigGame.Cars[_hub.Game.SelectedCar].Prefab;
+        Car car = Instantiate(carPrefab, carPosition.position, carPosition.rotation);
+        _car2 = car;
+        car.Init(_hub, InputType.Player2, 0, Mode.Track);
+        Material material = car.Config.Tuning.CarColors[1].Material;
+        car.Paint.SetMaterial(material);
+        _cameraMove2.SetTarget(car.transform);
         _cars.Add(car);
     }
 

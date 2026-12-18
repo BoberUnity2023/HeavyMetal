@@ -6,6 +6,8 @@ public class MainMenu : WindowBase
     [SerializeField] private Garage _garage;
     [SerializeField] private Button _buttonNewGame;
     [SerializeField] private Button _buttonContinue;
+    [SerializeField] private Button _buttonPlayers1;
+    [SerializeField] private Button _buttonPlayers2;
 
     public override void Show()
     {
@@ -57,6 +59,20 @@ public class MainMenu : WindowBase
         _game.UI.NavigationEnd();
         Hide();
         _garage.WindowControl.Show();
+    }
+
+    public void OnPressPlayers1()
+    {
+        _buttonPlayers1.gameObject.SetActive(false);
+        _buttonPlayers2.gameObject.SetActive(true);
+        _game.Players = Players.Two;
+    }
+
+    public void OnPressPlayers2()
+    {
+        _buttonPlayers2.gameObject.SetActive(false);
+        _buttonPlayers1.gameObject.SetActive(true);
+        _game.Players = Players.One;
     }
 
     public void OnPressAboutGame()

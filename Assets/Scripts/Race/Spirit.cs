@@ -4,11 +4,11 @@ using UnityEngine;
 public class Spirit : MonoBehaviour
 {
     private Car _car;
-    
+
     public void Init(Car car, float time)
     {        
         _car = car;        
-        Hide(time);
+        Hide(time);        
     }
 
     private void Hide(float time)
@@ -27,12 +27,18 @@ public class Spirit : MonoBehaviour
         yield return new WaitForSeconds(time);
         
         float dist = Vector3.Distance(_car.Hub.Level.Race.Car.transform.position, _car.transform.position);
-        if (!_car.IsAI || dist > 2)
+        
+        if (dist > 0.01f && _car.Hub.Game.Players == Players.Two && _car.InputType != InputType.Player2)
         {
-            End();
+            dist = Mathf.Min(dist, Vector3.Distance(_car.Hub.Level.Race.Car2.transform.position, _car.transform.position));
+        }
+
+        if (dist > 0.01f && dist < 2)
+        {
+            StartCoroutine(Wait(1));
         }
         else
-            StartCoroutine(Wait(1));
+            End();
     }
 
     private void End()

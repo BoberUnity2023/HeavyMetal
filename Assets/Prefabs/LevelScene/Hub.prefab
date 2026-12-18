@@ -55,7 +55,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1502162971221948063}
   - component: {fileID: 2895353962053396661}
-  - component: {fileID: 5023327546179501806}
+  - component: {fileID: 2383532761980682798}
+  - component: {fileID: 643163497571369541}
   m_Layer: 0
   m_Name: Input
   m_TagString: Untagged
@@ -91,7 +92,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
   _hub: {fileID: 5701359670598920817}
-  _playerInput: {fileID: 5023327546179501806}
+  _inputPlayer1: {fileID: 2383532761980682798}
+  _inputPlayer2: {fileID: 643163497571369541}
   _btn0: 0
   _btn1: 0
   _btn2: 0
@@ -112,7 +114,15 @@ MonoBehaviour:
   _vertical: 0
   _fire1: 0
   _fire2: 0
---- !u!114 &5023327546179501806
+  _horizontal2: 0
+  _vertical2: 0
+  _btn0_2: 0
+  _btn1_2: 0
+  _btn2_2: 0
+  _btn3_2: 0
+  _btn4_2: 0
+  _btn5_2: 0
+--- !u!114 &2383532761980682798
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,9 +131,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 926150514064629553}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3da1207bb637614eace7080a66bb3cd, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a10a6edcfa3ba643b8646e5e929b766, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarInput
+  m_EditorClassIdentifier: Assembly-CSharp::InputPlayer1
+  _hub: {fileID: 5701359670598920817}
+--- !u!114 &643163497571369541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926150514064629553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc5c04ad7edd204282641be4882715f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputPlayer2
   _hub: {fileID: 5701359670598920817}
 --- !u!1 &1868329793961730885
 GameObject:
@@ -272,7 +295,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  _levelKeys: []
 --- !u!114 &3732659542539295285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,6 +309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControllerRace
   _hub: {fileID: 5701359670598920817}
   _cameraMove: {fileID: 0}
+  _cameraMove2: {fileID: 0}
 --- !u!1 &6580603044169896536
 GameObject:
   m_ObjectHideFlags: 0

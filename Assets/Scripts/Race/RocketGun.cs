@@ -107,12 +107,24 @@ public class RocketGun : MonoBehaviour
     {
         if (!_car.IsAI)
         {
-            if (Input.GetKeyDown(KeyCode.E) ||
-            Input.GetKeyDown(KeyCode.Return) ||
-            Input.GetKeyDown(KeyCode.KeypadEnter) ||
-            Input.GetKeyDown(KeyCode.Joystick1Button0))
+            if (_car.InputType == InputType.Player)
             {
-                TryShoot();
+                if (Input.GetKeyDown(KeyCode.E) ||
+                Input.GetKeyDown(KeyCode.Return) ||
+                Input.GetKeyDown(KeyCode.KeypadEnter) ||
+                Input.GetKeyDown(KeyCode.Joystick1Button0))
+                {
+                    TryShoot();
+                }
+            }
+
+            if (_car.InputType == InputType.Player2)
+            {                
+                if (Input.GetKeyDown(KeyCode.KeypadEnter) ||
+                Input.GetKeyDown(KeyCode.Joystick2Button0))
+                {
+                    TryShoot();
+                }
             }
         }
     }

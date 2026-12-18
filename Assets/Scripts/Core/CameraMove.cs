@@ -11,6 +11,7 @@ public enum CameraState
 }
 public class CameraMove : MonoBehaviour
 {
+    [SerializeField] private int _player;
     [SerializeField] private Hub _hub;    
     [SerializeField] private float _speed;    
     [SerializeField] private float _distanceMin;
@@ -82,6 +83,18 @@ public class CameraMove : MonoBehaviour
         _cameraPosition = pos.transform;
 
         _state = CameraState.FollowUp;
+
+        if (_player == 1 && _hub.Game.Players == Players.Two)
+        {
+            //_camera.rect = new Rect(0f, 0f, 0.5f, 1f);//Vertical
+            _camera.rect = new Rect(0f, 0.5f, 1f, 1f);//Horizontal
+        }
+
+        if (_player == 2 && _hub.Game.Players == Players.Two)
+        {
+            
+            _camera.rect = new Rect(0f, 0f, 1f, 0.5f);//Horizontal
+        }
     }
 
     private void SetIzometry()

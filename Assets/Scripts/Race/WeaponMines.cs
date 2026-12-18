@@ -83,7 +83,8 @@ public class WeaponMines : MonoBehaviour
             if (_aiShootTimer >= currentTargetTime)
             {
                 _aiShootTimer = 0f;
-                if (!_car.Hub.Level.Race.Car.IsFinished)
+
+                if (!_car.Hub.Level.Race.Car.IsFinished || (_car.Hub.Game.Players == Players.Two && !_car.Hub.Level.Race.Car2.IsFinished))
                 {
                     TryAIShoot();
                 }
@@ -96,9 +97,20 @@ public class WeaponMines : MonoBehaviour
     {
         if (!_car.IsAI)
         {
-            if (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Joystick1Button1))
+            if (_car.InputType == InputType.Player)
             {
-                TryShoot();
+                if (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Joystick1Button1))
+                {
+                    TryShoot();
+                }
+            }
+
+            if (_car.InputType == InputType.Player2)
+            {
+                if (Input.GetKeyDown(KeyCode.KeypadMinus) || Input.GetKeyDown(KeyCode.Joystick2Button1))
+                {
+                    TryShoot();
+                }
             }
         }           
     }

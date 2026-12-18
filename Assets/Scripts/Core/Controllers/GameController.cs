@@ -46,6 +46,12 @@ public enum GroundMaterial
     Grass = 4    
 }
 
+public enum Players
+{
+    One,
+    Two
+}
+
 [Serializable] public struct GroundProps
 {
     public GroundMaterial GroundMaterial;
@@ -119,8 +125,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private Canvas _console;
     [SerializeField] private Skidmarks _prefabSkidmarks;
        
-    [SerializeField] private GroundProps[] _groundPropses;
-    
+    [SerializeField] private GroundProps[] _groundPropses;    
+
     private bool _isMobile;
     
     private int _currentLevel;
@@ -141,6 +147,8 @@ public class GameController : MonoBehaviour
     public bool HasFocus { get; set; }
     
     public GroundProps[] GroundPropses => _groundPropses;
+
+    public Players Players { get; set; }
 
     public int SelectedCar
     {

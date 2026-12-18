@@ -15,6 +15,16 @@ public class EngineSound : VolumeSound
     private void Start()
     {
         _playerCar = _car.Hub.Level.Race.Car;
+        switch (_car.InputType)
+        {
+            case InputType.Player:
+                _playerCar = _car.Hub.Level.Race.Car;
+                break;
+            case InputType.Player2:
+                _playerCar = _car.Hub.Level.Race.Car2;
+                break;
+        }
+
         _maxDistanceSqr = _audioSource.maxDistance * _audioSource.maxDistance;
     }
 

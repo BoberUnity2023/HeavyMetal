@@ -4,7 +4,8 @@ using UnityEngine;
 public enum InputType
 {
     Player,
-    AI
+    AI,
+    Player2
 }
 
 public enum Mode
@@ -135,7 +136,19 @@ public class Car : MonoBehaviour
         enabled = true;
 
         bool _isAI = InputType == InputType.AI;
-        _input = _isAI ? AIInput : _hub.Input.PlayerInput;
+
+        if (_isAI)
+            _input = AIInput;
+
+        if (InputType == InputType.Player)
+            _input = _hub.Input.PlayerInput;
+
+        if (InputType == InputType.Player2)
+            _input = _hub.Input.Player2Input;
+
+
+
+        //_input = _isAI ? AIInput : _hub.Input.PlayerInput;
 
         if (!IsAI)
             Hub.AudioListenerMovier.Init(transform);

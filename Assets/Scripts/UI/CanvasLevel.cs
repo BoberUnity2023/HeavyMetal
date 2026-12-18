@@ -130,42 +130,42 @@ public class CanvasLevel : MonoBehaviour
 
     public void PointerDownLeft()
     {
-        _hub.Input.PlayerInput.PointerDownLeft();
+        //_hub.Input.PlayerInput.PointerDownLeft();
     }
 
     public void PointerUpLeft()
     {
-        _hub.Input.PlayerInput.PointerUpLeft();
+        //_hub.Input.PlayerInput.PointerUpLeft();
     }
 
     public void PointerDownRight()
     {
-        _hub.Input.PlayerInput.PointerDownRight();
+        //_hub.Input.PlayerInput.PointerDownRight();
     }
 
     public void PointerUpRight()
     {
-        _hub.Input.PlayerInput.PointerUpRight();
+        //_hub.Input.PlayerInput.PointerUpRight();
     }
 
     public void PointerDownForce()
     {
-        _hub.Input.PlayerInput.PointerDownForce();
+        //_hub.Input.PlayerInput.PointerDownForce();
     }
 
     public void PointerUpForce()
     {
-        _hub.Input.PlayerInput.PointerUpForce();
+        //_hub.Input.PlayerInput.PointerUpForce();
     }
 
     public void PointerDownBrake()
     {
-        _hub.Input.PlayerInput.PointerDownBrake();
+        //_hub.Input.PlayerInput.PointerDownBrake();
     }
 
     public void PointerUpBrake()
     {
-        _hub.Input.PlayerInput.PointerUpBrake();
+        //_hub.Input.PlayerInput.PointerUpBrake();
     }
 
     public void PointerDownHandbrake()
