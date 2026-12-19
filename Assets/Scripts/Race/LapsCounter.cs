@@ -78,7 +78,7 @@ public class LapsCounter : MonoBehaviour
                 _car.IsFinished = true;
 
                 if (!_car.IsAI)
-                    _car.Hub.Level.Race.Finish();
+                    _car.Hub.Level.Race.Finish(_car.InputType);
 
                 OnFinish?.Invoke(_car);                
             }
@@ -89,7 +89,9 @@ public class LapsCounter : MonoBehaviour
                 OnLapStart?.Invoke(_lap);
 
                 if (!_car.IsAI)
-                    _car.Hub.Level.Race.LapCompleted(_lap - 1);
+                {
+                    _car.Hub.Level.Race.LapCompleted(_lap - 1, _car.InputType); 
+                }
             }
         }
     }    

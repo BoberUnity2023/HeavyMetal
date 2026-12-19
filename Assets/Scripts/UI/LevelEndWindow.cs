@@ -4,16 +4,20 @@ using UnityEngine;
 
 public class LevelEndWindow : WindowBase
 {
+    [SerializeField] protected Players _player;
     [SerializeField] private Hub _hub;    
     [SerializeField] private TMP_Text _finishText;
-    [SerializeField] private TMP_Text _indicatorAddCoins;    
-    [SerializeField] private GameObject[] _stars;    
+    [SerializeField] private TMP_Text _indicatorAddCoins;
+    [SerializeField] private GameObject _buttonContinue;
+    [SerializeField] private GameObject[] _stars;
+    private Car _playerCar;
 
     protected override void Start()
     {
         Init(_hub.Game);
         base.Start();
-        Hide();        
+        Hide();
+        _playerCar = _player == Players.One ? _hub.Race.Car : _hub.Race.Car2;
         StartCoroutine(AfterStart(1));
     }
 
@@ -23,8 +27,14 @@ public class LevelEndWindow : WindowBase
         _hub.Level.Race.OnFinish += Race_OnFinish;
     }
 
-    private void Race_OnFinish()
+    private void Race_OnFinish(InputType inputType)
     {
+        if (_player == Players.One && inputType != InputType.Player)
+            return;
+
+        if (_player == Players.Two && inputType != InputType.Player2)
+            return;
+
         Show();
         _hub.Game.UI.Finish();
         _finishText.gameObject.SetActive(true);
@@ -38,6 +48,11 @@ public class LevelEndWindow : WindowBase
         {
             int prize = _hub.Level.Config.FinishCoins[place - 1];
             _indicatorAddCoins.text = "+" + prize;
+        }
+
+        if (_player == Players.Two)
+        {
+            _buttonContinue.SetActive(false);
         }
     }
 

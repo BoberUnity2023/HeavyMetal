@@ -1761,6 +1761,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfc5f9b5d989fac4d860aaedbdcfb4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorMines
+  _player: 0
   _hub: {fileID: 0}
   _indicatorMax: {fileID: 706876086546366738}
   _indicatorProgress: {fileID: 7001278136835399895}
@@ -2232,6 +2233,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8efd7ff90f56c84d8f9e8d171bd031e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorLap
+  _player: 0
   _hub: {fileID: 0}
   _indicatorLapCurrent: {fileID: 3773037277757515558}
   _indicatorLapAll: {fileID: 2246285977117413946}
@@ -4211,6 +4213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0393135b324ffb439100caa7e310699, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorRocket
+  _player: 0
   _hub: {fileID: 0}
   _indicatorMax: {fileID: 5173693447834389479}
   _indicatorProgress: {fileID: 8186925359013597887}
@@ -5410,6 +5413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57dfa283a315dbe4ab071a821137b58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorPlace
+  _player: 0
   _hub: {fileID: 0}
   _indicator: {fileID: 79091202969520248}
   _indicatorAll: {fileID: 5676709855689711431}
@@ -7004,6 +7008,7 @@ GameObject:
   - component: {fileID: 6333840998576387188}
   - component: {fileID: 5075089779436754979}
   - component: {fileID: 3755742060895755699}
+  - component: {fileID: 8098101587345148497}
   m_Layer: 5
   m_Name: CanvasLevelPlayer
   m_TagString: Untagged
@@ -7130,6 +7135,24 @@ MonoBehaviour:
   _buttonHandbrake: {fileID: 0}
   _buttonLeft: {fileID: 0}
   _buttonRight: {fileID: 0}
+--- !u!114 &8098101587345148497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6578690841220330140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 184fb6ad16fd22449aeb60039f3a6861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPlayerScaler
+  _hub: {fileID: 0}
+  _scaledUis:
+  - {fileID: 5788060125599392246}
+  - {fileID: 7347338781458865429}
+  - {fileID: 5153573963828151121}
+  - {fileID: 4587401465893102738}
 --- !u!1 &6626731754976408610
 GameObject:
   m_ObjectHideFlags: 0
@@ -7332,9 +7355,11 @@ MonoBehaviour:
   _sceneController: {fileID: 0}
   _window: {fileID: 206286244523526514}
   _firstSelected: {fileID: 8301694013171019133}
+  _player: 0
   _hub: {fileID: 0}
   _finishText: {fileID: 2680312380584822835}
   _indicatorAddCoins: {fileID: 150901361366018840}
+  _buttonContinue: {fileID: 8301694013171019133}
   _stars:
   - {fileID: 5524582182130224336}
   - {fileID: 381761101356873188}
@@ -7388,6 +7413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 291b2328df13d4646b883a02fd72b122, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Navigator
+  _player: 0
   _hub: {fileID: 0}
   _back: {fileID: 4407293102531125309}
   _showTime: 3
@@ -8865,6 +8891,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710d52a5466ca0e42bcd8151cf8a67b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorNitro
+  _player: 0
   _hub: {fileID: 0}
   _indicatorNitro: {fileID: 3497493811467546214}
   _iconOn: {fileID: 8639701704884841853}
@@ -9338,6 +9365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14ed8004d79504442822c0a4f3fe451e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndicatorSpeed
+  _player: 0
   _hub: {fileID: 0}
   _indicator: {fileID: 3324773046436305172}
 --- !u!1 &9063921705044747701

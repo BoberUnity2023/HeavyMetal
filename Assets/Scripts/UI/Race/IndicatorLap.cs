@@ -2,18 +2,18 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-public class IndicatorLap : MonoBehaviour
+public class IndicatorLap : PlayerUI
 {
-    [SerializeField] private Hub _hub;
     [SerializeField] private TMP_Text _indicatorLapCurrent;
     [SerializeField] private TMP_Text _indicatorLapAll; 
     private float _positionY;
 
-    private void Start()
-    {        
+    protected override void Start()
+    { 
+        base.Start();
         _hub.Level.Race.OnLapCompleted += OnLapCompleted;
         SetText(1);
-        _positionY = transform.position.y;
+        _positionY = transform.localPosition.y;
     }
 
     private void OnDestroy()
@@ -21,12 +21,18 @@ public class IndicatorLap : MonoBehaviour
         _hub.Level.Race.OnLapCompleted -= OnLapCompleted;
     }
 
-    private void OnLapCompleted(int lap)
+    private void OnLapCompleted(int lap, InputType inputType)
     {
+        if (_player == Players.One && inputType != InputType.Player)
+            return;
+
+        if (_player == Players.Two && inputType != InputType.Player2)
+            return;
+
         Debug.Log("IndicatorLap.OnLapCompleted: " + lap);
         float effectTime = 0.5f;
         transform.DOScale(2, effectTime);
-        transform.DOMoveY(_positionY - 200, effectTime).OnComplete(() =>
+        transform.DOLocalMoveY(_positionY - 200, effectTime).OnComplete(() =>
         {
             SetText(lap + 1);
             StartReturn();
@@ -37,7 +43,7 @@ public class IndicatorLap : MonoBehaviour
     {
         float effectTime = 1.0f;
         transform.DOScale(1, effectTime);
-        transform.DOMoveY(_positionY, effectTime);
+        transform.DOLocalMoveY(_positionY, effectTime);
     }    
 
     private void SetText(int lap)

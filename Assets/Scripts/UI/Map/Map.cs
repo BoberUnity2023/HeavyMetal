@@ -1,15 +1,15 @@
 using UnityEngine;
 
-public class Map : MonoBehaviour
+public class Map : PlayerUI
 {
-    [SerializeField] private Hub _hub;
     [SerializeField] private Transform _pointPlayer;
     [SerializeField] private Transform[] _pointEnemies;
     [SerializeField] private GameObject[] _maps;
     [SerializeField] private Vector2[] _offsets;
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
         ShowMap();
     }
 
@@ -17,15 +17,24 @@ public class Map : MonoBehaviour
     {        
         //Vector2 offset = _offsets[_hub.Game.CurrentLevel - 1];
         
-        Car player = _hub.Level.Race.Car;
-        SetPointToCar(_pointPlayer, player);       
-        
+        Car player = _playerCar;
+        SetPointToCar(_pointPlayer, player);
 
         for (int i = 0; i < _hub.Level.Race.Enemies.Count; i++)
         {
             Car enemy = _hub.Level.Race.Enemies[i];
             SetPointToCar(_pointEnemies[i], enemy);
             //_pointEnemies[i].localPosition = new Vector3(-enemy.position.x + offset.x, -enemy.position.z + offset.y, 0);
+        }
+
+        if (_hub.Game.Players == Players.Two && _player == Players.One)
+        {
+            SetPointToCar(_pointEnemies[2], _hub.Race.Car2);
+        }
+
+        if (_hub.Game.Players == Players.Two && _player == Players.Two)
+        {
+            SetPointToCar(_pointEnemies[2], _hub.Race.Car);
         }
     }
 

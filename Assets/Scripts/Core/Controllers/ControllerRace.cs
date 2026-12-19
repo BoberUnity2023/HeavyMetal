@@ -22,8 +22,8 @@ public class ControllerRace : MonoBehaviour
     public bool IsFinished => _hub.Level.Race.Car.IsFinished;
 
     public event Action OnStartRace;
-    public event Action<int> OnLapCompleted;
-    public event Action OnFinish;    
+    public event Action<int, InputType> OnLapCompleted;
+    public event Action<InputType> OnFinish;    
 
     public void StartRace()//3-2-1 Completed
     {
@@ -33,10 +33,14 @@ public class ControllerRace : MonoBehaviour
         OnStartRace?.Invoke();
     }
 
-    public void Finish()
+    public void Finish(InputType inputType)
     {
-        _hub.Level.Race.Car.IsFinished = true;
-              
+        if (inputType == InputType.Player)
+            _hub.Level.Race.Car.IsFinished = true;
+
+        if (inputType == InputType.Player2)
+            _hub.Level.Race.Car2.IsFinished = true;
+
         _hub.Game.Saves.SaveLevelStars(StarsForLevel);
 
         AddFinishCoins();
@@ -46,7 +50,7 @@ public class ControllerRace : MonoBehaviour
         if (_hub.Result.Place == 1)
             _hub.Game.Sound.Play(SoundClip.FirstPlace);
 
-        OnFinish?.Invoke();
+        OnFinish?.Invoke(inputType);
     }
 
     public List<Car> Enemies => _enemies;
@@ -66,9 +70,9 @@ public class ControllerRace : MonoBehaviour
         _cameraMove2.gameObject.SetActive(_hub.Game.Players == Players.Two);
     }
 
-    public void LapCompleted(int lap)
+    public void LapCompleted(int lap, InputType inputType)
     {
-        OnLapCompleted?.Invoke(lap);
+        OnLapCompleted?.Invoke(lap, inputType);
         if (lap == _hub.Level.Config.Laps - 1)
             _hub.Game.Sound.Play(SoundClip.LastLap);
     }

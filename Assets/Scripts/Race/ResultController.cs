@@ -16,6 +16,12 @@ public class ResultController : MonoBehaviour
         {
             enemy.LapsCounter.OnFinish += OnFinishCar;
         }
+
+        if (_hub.Game.Players == Players.Two)
+        {
+            _hub.Race.Car.LapsCounter.OnFinish += OnFinishCar;
+            _hub.Race.Car2.LapsCounter.OnFinish += OnFinishCar;
+        }
     }
 
     private void OnDestroy()
@@ -23,6 +29,12 @@ public class ResultController : MonoBehaviour
         foreach (Car enemy in _hub.Level.Race.Enemies)
         {
             enemy.LapsCounter.OnFinish -= OnFinishCar;
+        }
+
+        if (_hub.Game.Players == Players.Two)
+        {
+            _hub.Race.Car.LapsCounter.OnFinish -= OnFinishCar;
+            _hub.Race.Car2.LapsCounter.OnFinish -= OnFinishCar;
         }
     }
 

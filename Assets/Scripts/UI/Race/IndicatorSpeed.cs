@@ -1,15 +1,14 @@
 using TMPro;
 using UnityEngine;
 
-public class IndicatorSpeed : MonoBehaviour
+public class IndicatorSpeed : PlayerUI
 {
-    [SerializeField] private Hub _hub;
     [SerializeField] private TMP_Text _indicator;
     private int _lastDisplayedSpeed = -1;
 
     private void Update()
     {
-        float speed = Mathf.Abs(_hub.Level.Race.Car.Speed * 3.6f);
+        float speed = Mathf.Abs(_playerCar.Speed * 3.6f);
         int roundedSpeed = Mathf.RoundToInt(speed);
         
         if (roundedSpeed != _lastDisplayedSpeed)

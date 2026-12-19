@@ -3,17 +3,11 @@ using UnityEngine;
 public class ControllerPlayers : MonoBehaviour
 {
     [SerializeField] private Hub _hub;
-
-    [SerializeField] private Transform[] _scaledUis;
+    [SerializeField] private GameObject[] _player2canvases;
 
     private void Start()
     {
-        if (_hub.Game.Players == Players.Two)
-        {
-            foreach (Transform item in _scaledUis)
-            {
-                item.localScale = Vector3.one * 1.7f;
-            }
-        }
+        foreach (GameObject canvas in _player2canvases)
+            canvas.SetActive(_hub.Game.Players == Players.Two);        
     }
 }
