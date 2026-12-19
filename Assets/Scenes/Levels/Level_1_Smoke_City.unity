@@ -44579,6 +44579,10 @@ PrefabInstance:
       propertyPath: _hub
       value: 
       objectReference: {fileID: 1862994659}
+    - target: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+      propertyPath: _player
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4097468731624093673, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: _hub
       value: 
@@ -44708,6 +44712,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+--- !u!1 &1433528293 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6578690841220330140, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 1433528292}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1433528294 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 1433528292}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433528293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
 --- !u!1 &1434774025
 GameObject:
   m_ObjectHideFlags: 0
@@ -57302,11 +57322,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6097226836100671472, guid: ef9772e22a9ee3c4298b4f2d27c5d1f4, type: 3}
   m_PrefabInstance: {fileID: 1852920392}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1854169376 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6578690841220330140, guid: 061484eed728d5342b139956db07c1f5, type: 3}
-  m_PrefabInstance: {fileID: 1433528292}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1856927665
 GameObject:
   m_ObjectHideFlags: 0
@@ -66889,6 +66904,14 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer1
+      value: 
+      objectReference: {fileID: 881908766}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer2
+      value: 
+      objectReference: {fileID: 1433528294}
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: _scaledUis.Array.size
       value: 10
@@ -66940,7 +66963,7 @@ PrefabInstance:
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: '_player2canvases.Array.data[0]'
       value: 
-      objectReference: {fileID: 1854169376}
+      objectReference: {fileID: 1433528293}
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: '_player2canvases.Array.data[1]'
       value: 

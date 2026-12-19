@@ -7,7 +7,8 @@ public class Hub : SceneController
     [SerializeField] private InputController _input;    
     [SerializeField] private ControllerSoundLevel _sound;
     [SerializeField] private ControllerOptimization _optimization;
-    [SerializeField] private CanvasLevel _canvasLevel;
+    [SerializeField] private CanvasLevel _canvasLevelPlayer1;
+    [SerializeField] private CanvasLevel _canvasLevelPlayer2;
     [SerializeField] private CameraMove _camera;    
     [SerializeField] private Joistick _joistick = null;
     [SerializeField] private WindowSettings _windowSettings;
@@ -31,7 +32,9 @@ public class Hub : SceneController
 
     public ControllerAnalitycs Analitycs => Game.Analitycs;
 
-    public CanvasLevel CanvasLevel => _canvasLevel;
+    public CanvasLevel CanvasLevelPlayer1 => _canvasLevelPlayer1;
+
+    public CanvasLevel CanvasLevelPlayer2 => _canvasLevelPlayer2;
 
     public CameraMove Camera => _camera;
 
@@ -54,6 +57,7 @@ public class Hub : SceneController
     public void Init(GameController game)
     {
         _game = game;
-        CanvasLevel.Init();
+        CanvasLevelPlayer1.Init();
+        CanvasLevelPlayer2.Init();
     }
 }

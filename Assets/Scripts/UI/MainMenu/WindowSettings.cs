@@ -82,7 +82,7 @@ public class WindowSettings : WindowBase
         else
         {            
             _hub.Game.UI.NavigationEnd();
-            _hub.CanvasLevel.SettingsClose();
+            _hub.CanvasLevelPlayer1.SettingsClose();
         }
     }
 

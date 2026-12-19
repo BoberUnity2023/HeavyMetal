@@ -160,7 +160,7 @@ public class ControllerLevel : MonoBehaviour
     private void ScreenFromShadowEffectStart()
     {
         GameObject effect = Instantiate(_screenFromShadowEffect, Vector3.zero, Quaternion.identity);
-        effect.transform.SetParent(_hub.CanvasLevel.transform, false);
+        effect.transform.SetParent(_hub.CanvasLevelPlayer1.transform, false);
     }    
 
     private void SetAmbient()

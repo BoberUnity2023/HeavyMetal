@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class CanvasLevel : MonoBehaviour
 {
+    [SerializeField] protected Players _player;
     [SerializeField] private Hub _hub;
     [SerializeField] private PauseMenu _pauseMenu;
     [SerializeField] private WindowBase _windowSettings;
@@ -34,8 +35,16 @@ public class CanvasLevel : MonoBehaviour
 
     public WindowControl WindowControl => _windowControl;
 
+    public Players Player => _player;
+
     public void Init()
     {
+        if (_player == Players.Two && _hub.Game.Players == Players.One)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         _pauseMenu.Init(_hub.Game);
         _windowSettings.Init(_hub.Game);
         _windowControl.Init(_hub.Game);

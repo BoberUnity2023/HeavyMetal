@@ -13,7 +13,7 @@ public class VolumeSound : MonoBehaviour
         if (_car.Mode == Mode.Track)
         {
             enabled = true;
-            _car.Hub.CanvasLevel.OnSettingsClose += OnSettingsClose;
+            _car.Hub.CanvasLevelPlayer1.OnSettingsClose += OnSettingsClose;
             GetVolumeSound();
             _isInited = true;
         }
@@ -22,7 +22,7 @@ public class VolumeSound : MonoBehaviour
     protected virtual void OnDestroy()
     {
         if (_isInited)
-            _car.Hub.CanvasLevel.OnSettingsClose -= OnSettingsClose;
+            _car.Hub.CanvasLevelPlayer1.OnSettingsClose -= OnSettingsClose;
     }
 
     private void OnSettingsClose()

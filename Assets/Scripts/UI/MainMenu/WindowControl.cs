@@ -38,7 +38,7 @@ public class WindowControl : WindowBase
         {
             _hub.Game.UI.NavigationEnd();
             if (IsTutorialCompleted)
-                _hub.CanvasLevel.ControlsClose();
+                _hub.CanvasLevelPlayer1.ControlsClose();
             else
                 _hub.RaceStarter.CloseTutorial();
 

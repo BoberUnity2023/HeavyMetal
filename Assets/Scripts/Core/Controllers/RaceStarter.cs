@@ -11,9 +11,9 @@ public class RaceStarter : MonoBehaviour
 
     private void Start()
     {
-        if (!_hub.CanvasLevel.WindowControl.IsTutorialCompleted)
+        if (!_hub.CanvasLevelPlayer1.WindowControl.IsTutorialCompleted)
         {
-            _hub.CanvasLevel.WindowControl.Show();
+            _hub.CanvasLevelPlayer1.WindowControl.Show();
         }
         else
             StartCounter();

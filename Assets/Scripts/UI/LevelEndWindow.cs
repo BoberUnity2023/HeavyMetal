@@ -56,6 +56,11 @@ public class LevelEndWindow : WindowBase
         }
     }
 
+    public void PressContinue()
+    {
+        _hub.Game.SceneLoader.LoadScene(2);
+    }
+
     protected override void OnDestroy()
     {
         base.OnDestroy();

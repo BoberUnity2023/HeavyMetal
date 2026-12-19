@@ -10,6 +10,9 @@ public class PauseMenu : WindowBase
     {
         base.Init(game);
         _hub = _canvasLevel.Hub;
+        
+        if (_canvasLevel.Player == Players.Two)
+            enabled = false;
     }
 
     protected override void Update()
@@ -56,7 +59,7 @@ public class PauseMenu : WindowBase
     {
         Debug.Log("Press Settings");
         Hide();
-        _hub.CanvasLevel.WindowSettings.Show();
+        _hub.CanvasLevelPlayer1.WindowSettings.Show();
         _hub.Game.UI.NavigationEnd();
     }
 
@@ -64,7 +67,7 @@ public class PauseMenu : WindowBase
     {
         Debug.Log("Press Control");
         Hide();
-        _hub.CanvasLevel.WindowControl.Show();
+        _hub.CanvasLevelPlayer1.WindowControl.Show();
         _hub.Game.UI.NavigationEnd();
     }
 

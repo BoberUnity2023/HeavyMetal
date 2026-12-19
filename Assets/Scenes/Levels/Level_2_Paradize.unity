@@ -6991,6 +6991,10 @@ PrefabInstance:
       propertyPath: _hub
       value: 
       objectReference: {fileID: 1862994659}
+    - target: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+      propertyPath: _player
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4097468731624093673, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: _hub
       value: 
@@ -7076,11 +7080,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 061484eed728d5342b139956db07c1f5, type: 3}
---- !u!1 &130593486 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6578690841220330140, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+--- !u!114 &130593486 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
   m_PrefabInstance: {fileID: 130593485}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277757205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
 --- !u!1 &131171042
 GameObject:
   m_ObjectHideFlags: 0
@@ -54372,9 +54382,9 @@ Canvas:
   m_GameObject: {fileID: 1114792199}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 1941984865}
+  m_PlaneDistance: 0.31
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -63380,6 +63390,11 @@ Transform:
   - {fileID: 690728669}
   m_Father: {fileID: 330747564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1277757205 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6578690841220330140, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 130593485}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1282174011
 GameObject:
   m_ObjectHideFlags: 0
@@ -110973,6 +110988,14 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer1
+      value: 
+      objectReference: {fileID: 6901248928689405955}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer2
+      value: 
+      objectReference: {fileID: 130593486}
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: _scaledUis.Array.size
       value: 5
@@ -111004,7 +111027,7 @@ PrefabInstance:
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: '_player2canvases.Array.data[0]'
       value: 
-      objectReference: {fileID: 130593486}
+      objectReference: {fileID: 1277757205}
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: '_player2canvases.Array.data[1]'
       value: 
@@ -116777,9 +116800,9 @@ Canvas:
   m_GameObject: {fileID: 4401846885611955638}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 3847575535028852060}
+  m_PlaneDistance: 0.31
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0

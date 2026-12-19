@@ -35594,6 +35594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
+  _player: 0
   _hub: {fileID: 1862994659}
   _pauseMenu: {fileID: 0}
   _windowSettings: {fileID: 0}
@@ -35659,9 +35660,9 @@ Canvas:
   m_GameObject: {fileID: 934513157}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 1245352518}
+  m_PlaneDistance: 0.31
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -69062,6 +69063,10 @@ PrefabInstance:
       propertyPath: _hub
       value: 
       objectReference: {fileID: 1862994659}
+    - target: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+      propertyPath: _player
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4038434513017288906, guid: 061484eed728d5342b139956db07c1f5, type: 3}
       propertyPath: mLocalizeTarget
       value: 
@@ -69221,6 +69226,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8639701704884841853, guid: 061484eed728d5342b139956db07c1f5, type: 3}
   m_PrefabInstance: {fileID: 1810541093}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1810541100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3755742060895755699, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 1810541093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810541094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
 --- !u!4 &1810801316 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f19f7d06feea1134e9eca16dda25359d, type: 3}
@@ -85260,6 +85276,14 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer1
+      value: 
+      objectReference: {fileID: 6901248928689405955}
+    - target: {fileID: 5701359670598920817, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _canvasLevelPlayer2
+      value: 
+      objectReference: {fileID: 1810541100}
     - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: _scaledUis.Array.size
       value: 5
@@ -87940,6 +87964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
+  _player: 0
   _hub: {fileID: 1862994659}
   _pauseMenu: {fileID: 0}
   _windowSettings: {fileID: 0}
@@ -88376,9 +88401,9 @@ Canvas:
   m_GameObject: {fileID: 648336808303753941}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 1121034183}
+  m_PlaneDistance: 0.31
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
