@@ -83674,6 +83674,30 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _scaledUis.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6901248928689405959}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6901248928689405958}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6901248928689405957}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6901248928689405956}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[4]'
+      value: 
+      objectReference: {fileID: 71747520}
     - target: {fileID: 8877809658833887363, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: m_Name
       value: Hub
@@ -85952,6 +85976,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49f8a8a1f9b960148af8ba2caa98d1ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasLevel
+--- !u!224 &6901248928689405956 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4587401465893102738, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405957 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5153573963828151121, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405958 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7347338781458865429, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405959 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5788060125599392246, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6921253002980819220
 RectTransform:
   m_ObjectHideFlags: 0

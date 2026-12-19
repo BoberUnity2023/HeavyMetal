@@ -11,18 +11,18 @@ public class GamePushController : MonoBehaviour
     public bool IsProductsFetched { get; private set; }
     public bool IsPlayersLBFetched { get; private set; }    
 
-    private async void Start()
-    {
+    //private async void Start()
+    //{
         
 
-        //await GP_Init.Ready;
-        OnPluginReady();
-    }
+    //    //await GP_Init.Ready;
+    //    OnPluginReady();
+    //}
 
-    private void OnDestroy()
-    {
+    //private void OnDestroy()
+    //{
         
-    }    
+    //}    
 
     private void OnPluginReady()
     {

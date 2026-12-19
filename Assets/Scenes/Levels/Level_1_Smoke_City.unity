@@ -5677,6 +5677,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WayPoint
   Speed: 100
+--- !u!224 &159502679 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5788060125599392246, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &165267434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26440,6 +26445,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6648550432043824697, guid: 05fef4b430211374d9f981ce5f1ed85a, type: 3}
   m_PrefabInstance: {fileID: 891629711}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &893946809 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7347338781458865429, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &896549589
 GameObject:
@@ -53462,6 +53472,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WayPoint
   Speed: 100
+--- !u!224 &1769333189 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5153573963828151121, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1772507408
 GameObject:
   m_ObjectHideFlags: 0
@@ -54124,6 +54139,11 @@ MonoBehaviour:
   wayColor: {r: 1, g: 0, b: 0, a: 1}
   Points: []
   MaxSpeeds: []
+--- !u!224 &1794569634 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4587401465893102738, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1802487387
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65313,6 +65333,30 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _scaledUis.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[0]'
+      value: 
+      objectReference: {fileID: 159502679}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[1]'
+      value: 
+      objectReference: {fileID: 893946809}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1769333189}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1794569634}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[4]'
+      value: 
+      objectReference: {fileID: 997245344}
     - target: {fileID: 8877809658833887363, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: m_Name
       value: Hub

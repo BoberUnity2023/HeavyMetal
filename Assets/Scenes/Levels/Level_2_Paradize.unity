@@ -108959,6 +108959,30 @@ PrefabInstance:
       propertyPath: _windowSettings
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: _scaledUis.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6901248928689405960}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6901248928689405959}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6901248928689405958}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6901248928689405957}
+    - target: {fileID: 8793445849641374500, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
+      propertyPath: '_scaledUis.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1173212789}
     - target: {fileID: 8877809658833887363, guid: 751cbaad5c1cf4f4dbdcc157b2f7d8a7, type: 3}
       propertyPath: m_Name
       value: Hub
@@ -118919,6 +118943,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!224 &6901248928689405957 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4587401465893102738, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405958 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5153573963828151121, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405959 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7347338781458865429, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &6901248928689405960 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5788060125599392246, guid: 061484eed728d5342b139956db07c1f5, type: 3}
+  m_PrefabInstance: {fileID: 6901248928689405954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6911158113555898966
 PrefabInstance:
   m_ObjectHideFlags: 0
