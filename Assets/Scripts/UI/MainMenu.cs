@@ -14,6 +14,8 @@ public class MainMenu : WindowBase
         base .Show();
         bool gameStarted = IsGameStarted;
         _buttonContinue.interactable = gameStarted;
+        _buttonPlayers1.gameObject.SetActive(_game.Players == Players.One);
+        _buttonPlayers2.gameObject.SetActive(_game.Players == Players.Two);
     }
 
     protected override void SelectFirst(GameObject firstSelected)

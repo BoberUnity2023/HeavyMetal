@@ -11,7 +11,8 @@ public class IndicatorPlace : PlayerUI
     protected override void Start()
     {
         base.Start();
-        int countPlayers = _hub.Level.Config.Enemies.Length + 1;        
+        int enemeies = _hub.Level.Config.Enemies.Length;
+        int countPlayers = _hub.Game.Players == Players.One ? enemeies + 1 : enemeies + 2;        
         _indicatorAll.text = countPlayers.ToString();        
     }
 

@@ -83,9 +83,9 @@ public class ControllerRace : MonoBehaviour
         
         if (_hub.Game.Players == Players.One)
         {
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < count - 1; i++)
             {
-                if (i < count - 1)
+                if (i < count - 2)
                     InitEnemy(i);
                 else
                     InitPlayer1();
@@ -111,7 +111,10 @@ public class ControllerRace : MonoBehaviour
 
     private void InitPlayer1()
     {
-        int id = _hub.Level.CurrentLevelObjects.CarPositions.Count - 1;
+        int id = _hub.Game.Players == Players.One ? 
+            _hub.Level.CurrentLevelObjects.CarPositions.Count - 2 :
+            _hub.Level.CurrentLevelObjects.CarPositions.Count - 1;        
+
         Transform carPosition = _hub.Level.CurrentLevelObjects.CarPositions.Position(id);        
         Car carPrefab = _hub.Game.ConfigGame.Cars[_hub.Game.SelectedCar].Prefab;
         Car car = Instantiate(carPrefab, carPosition.position, carPosition.rotation);

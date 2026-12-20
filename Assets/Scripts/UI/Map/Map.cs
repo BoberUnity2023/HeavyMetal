@@ -3,13 +3,15 @@ using UnityEngine;
 public class Map : PlayerUI
 {
     [SerializeField] private Transform _pointPlayer;
+    [SerializeField] private Transform _pointPlayerOther;
     [SerializeField] private Transform[] _pointEnemies;
     [SerializeField] private GameObject[] _maps;
     [SerializeField] private Vector2[] _offsets;
+    private Car _playerOther;
 
     protected override void Start()
     {
-        base.Start();
+        base.Start(); 
         ShowMap();
     }
 
@@ -19,6 +21,11 @@ public class Map : PlayerUI
         
         Car player = _playerCar;
         SetPointToCar(_pointPlayer, player);
+        
+        if (_hub.Game.Players == Players.Two)
+        { 
+            SetPointToCar(_pointPlayerOther, _playerOther); 
+        }
 
         for (int i = 0; i < _hub.Level.Race.Enemies.Count; i++)
         {
@@ -52,5 +59,11 @@ public class Map : PlayerUI
         {
             _maps[i].SetActive(i == track/*_hub.Game.CurrentLevel - 1*/);
         }
+
+        if (_hub.Game.Players == Players.One)
+            _pointPlayerOther.gameObject.SetActive(false);
+
+        if (_hub.Game.Players == Players.Two)        
+            _playerOther = _player == Players.One ? _hub.Race.Car2 : _hub.Race.Car;
     }
 }
