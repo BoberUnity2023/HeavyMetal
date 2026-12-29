@@ -6,7 +6,7 @@ public class InputPlayer2 : InputPlayer
     {
         get
         {
-            return 0;
+            return Input.GetKey(KeyCode.KeypadMultiply) ? 1 : 0;
         }
     }
 

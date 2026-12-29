@@ -132,7 +132,8 @@ public class CameraMove : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.C)/* || Input.GetKeyDown(KeyCode.Joystick1Button2)*/)
+        if (_player == 1 && Input.GetKeyDown(KeyCode.C) || /*Input.GetKeyDown(KeyCode.Joystick1Button2)*/
+            _player == 2 && Input.GetKeyDown(KeyCode.KeypadDivide))
         {
             switch (_state)
             {
