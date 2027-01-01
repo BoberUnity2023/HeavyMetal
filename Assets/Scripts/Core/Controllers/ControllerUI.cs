@@ -52,7 +52,7 @@ public class ControllerUI : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.KeypadEnter) ||
             Input.GetKeyDown(KeyCode.Return) ||
-            Input.GetKeyDown(KeyCode.JoystickButton0)
+            Input.GetKeyDown(KeyCode.Joystick1Button0)
             )
             NavigationEnd();
 
@@ -73,10 +73,12 @@ public class ControllerUI : MonoBehaviour
     {
         get
         {
-            return 
+            return
             Input.GetKeyDown(KeyCode.DownArrow) ||
             Input.GetKeyDown(KeyCode.UpArrow) ||
-            Mathf.Abs(Input.GetAxis("Vertical")) > 0.01f;
+            Mathf.Abs(Input.GetAxis("Vertical")) > 0.01f ||
+            Mathf.Abs(Input.GetAxis("VerticalWS")) > 0.01f ||
+            (_game.Players == Players.One && Mathf.Abs(Input.GetAxis("VerticalUD")) > 0.01f);
         }
     }
 

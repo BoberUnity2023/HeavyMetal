@@ -7,16 +7,20 @@ public class WindowBase : MonoBehaviour
     [SerializeField] protected SceneController _sceneController;
     [SerializeField] protected GameObject _window;
     [SerializeField] protected GameObject _firstSelected;
+    [SerializeField] private bool _isByPlayer2;
     protected GameController _game;
     private bool _isInited;
 
     public GameController Game => _sceneController.Game;
 
     public virtual void Init(GameController game)
-    {
-        _isInited = true;
+    {        
         _game = game;
-        _game.UI.OnNavigationStart += UI_OnNavigationStart;
+        if (!_isByPlayer2)
+        {
+            _isInited = true;
+            _game.UI.OnNavigationStart += UI_OnNavigationStart; 
+        }
     }
 
     public virtual void Show()

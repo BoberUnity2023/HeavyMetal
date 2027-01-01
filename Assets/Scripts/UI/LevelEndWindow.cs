@@ -36,7 +36,8 @@ public class LevelEndWindow : WindowBase
             return;
 
         Show();
-        _hub.Game.UI.Finish();
+        if (_player == Players.One)
+            _hub.Game.UI.Finish();
         _finishText.gameObject.SetActive(true);
         int place = _hub.Result.Place;
         _finishText.text = place.ToString();
